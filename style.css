@@ -1,0 +1,206 @@
+/* ====== Tema ====== */
+:root{
+  --bg:#2d4218;            /* fondo exterior */
+  --box:#382e07;           /* bloques principales */
+  --box-2:#694817;         /* interiores */
+  --ink:#ffffff;           /* texto */
+  --accent:#0b4d0e;        /* botones/bordes */
+  --radius:12px;
+  --gap:16px;
+}
+
+/* Reset mínimo */
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;
+  color:var(--ink);
+  background:var(--bg);
+}
+
+/* ====== Contenedor y bloques semánticos ====== */
+.wrap{
+  max-width:1080px;
+  margin:22px auto;
+  padding:var(--gap);
+  display:grid;
+  gap:var(--gap);
+}
+
+header, nav, section, footer{
+  background:var(--box);
+  padding:16px 18px;
+  border-radius:var(--radius);
+  text-align: center;
+}
+
+header h1{ margin:0 0 4px; }
+header .sub{ margin:0; opacity:.9; }
+
+.logo-titulo{
+  display: flex;
+  align-items: center; /* alinea verticalmente imagen y texto */
+  gap: 16px;           /* espacio entre imagen y texto */
+  justify-content: center; /* centra todo horizontalmente dentro del header */
+}
+
+.logo-circular{
+  width: 80px;   /* tamaño del logo */
+  height: 80px;
+  object-fit: cover; /* recorta la imagen sin deformar */
+  border-radius: 50%; /* forma circular */
+  border: 2px solid #fff; /* opcional: borde blanco */
+}
+
+/* NAV */
+.nav{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.nav a{
+  text-decoration:none;
+  background:var(--box-2);
+  padding:10px 12px;
+  border-radius:999px;
+  color:var(--ink);
+  font-weight:600;
+  border:1px solid color-mix(in oklab, var(--ink) 20%, transparent);
+}
+.nav a:hover{ outline:2px dashed color-mix(in oklab, var(--ink) 30%, transparent); }
+
+/* Layout central: Article + Aside */
+.content{
+  display:grid;
+  grid-template-columns: 2fr 1fr;
+  gap:var(--gap);
+  align-items:start;
+}
+
+/* ARTICLE */
+article{
+  background:var(--box);
+  padding:16px;
+  border-radius:var(--radius);
+  display:grid;
+  gap:var(--gap);
+}
+
+.article-header{
+  background:var(--box-2);
+  padding:14px 16px;
+  border-radius:var(--radius);
+}
+.article-header h2{ margin:0 0 6px; }
+
+/* MAIN con tarjetas de animales */
+main{
+  background:var(--box-2);
+  padding:16px;
+  border-radius:var(--radius);
+}
+.cards{
+  display:grid;
+  grid-template-columns: repeat( auto-fit, minmax(220px,1fr) );
+  gap:var(--gap);
+}
+.card{
+  background:rgba(255, 255, 255, 0.533);
+  border:1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  border-radius:14px;
+  padding:12px;
+  display:grid;
+  gap:8px;
+}
+.card h3{ margin:0; }
+.card p{ margin:0; }
+
+.thumb{
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;     /* rellena sin deformar */
+  display:block;
+  border-radius:10px;
+  border:1px solid #00000033;
+}
+
+
+
+.tags{
+  display:flex;
+  gap:8px;
+  list-style:none;
+  padding:0; margin:0;
+}
+.tags li{
+  padding:4px 8px;
+  border-radius:999px;
+  background:color-mix(in oklab, var(--accent) 20%, rgb(166, 13, 13));
+  font-size:.85rem;
+  border:1px solid color-mix(in oklab, var(--accent) 35%, transparent);
+}
+
+/* ASIDE */
+aside{
+  background:var(--box);
+  padding:16px;
+  border-radius:var(--radius);
+  display:grid;
+  gap:16px;
+}
+.aside-block{
+  background:var(--box-2);
+  padding:14px;
+  border-radius:var(--radius);
+}
+.check{ margin:8px 0 0; padding-left:18px; }
+.check li{ margin:6px 0; }
+.btn{
+  display:inline-block;
+  margin-top:8px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:var(--accent);
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+}
+
+/* SECTION & FOOTER */
+section h2{ margin:0 0 8px; }
+section p{ margin:0; }
+footer p{ margin:4px 0; }
+
+/* ====== Responsive ====== */
+@media (max-width: 820px){
+  .content{ grid-template-columns: 1fr; }
+}
+
+.justificacion{
+  background: var(--box);
+  padding: 20px;
+  border-radius: var(--radius);
+}
+
+.justificacion h2{
+  margin-top: 0;
+  color: var(--ink);
+}
+
+.justificacion table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.justificacion th,
+.justificacion td{
+  border: 1px solid #ffffff44;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.justificacion thead{
+  background: var(--box-2);
+}
